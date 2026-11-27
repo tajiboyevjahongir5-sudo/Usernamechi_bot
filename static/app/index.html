@@ -202,6 +202,28 @@
       transition-duration: 0.001ms !important;
       scroll-behavior: auto !important;
     }
+    body::before { animation: none !important; }
+  }
+
+  /* APPLE HIG QULAYLIK — Shaffoflikni kamaytirish.
+     "Reduce Transparency" yoqilsa shisha yuzalar to'q, blursiz bo'ladi (o'qish osonlashadi). */
+  @media (prefers-reduced-transparency: reduce) {
+    .card, .btn-outline, input, textarea, select, nav, .order-item, .stat-card, .market-card {
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      background: #15162a !important;
+    }
+    body::before { opacity: 0.35 !important; }
+  }
+
+  /* APPLE HIG QULAYLIK — Yuqori kontrast.
+     "Increase Contrast" yoqilsa fon qoraygan, chegaralar aniq bo'ladi. */
+  @media (prefers-contrast: more) {
+    .card, nav, .btn-outline, input, textarea, select, .order-item, .stat-card {
+      background: #0d0e1c !important;
+      border-color: rgba(255, 255, 255, 0.5) !important;
+    }
+    :root { --muted: #b8c2d4; }
   }
 
   /* Hide floating bottom nav when keyboard is active or input is focused */
@@ -612,7 +634,7 @@
   
   .market-card-badge {
     position: absolute; top: 8px; right: 8px;
-    font-size: 9px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px;
+    font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px;
     padding: 3px 7px; border-radius: 8px;
   }
   .market-card-badge.premium { background: rgba(245,158,11,0.2); color:#fbbf24; border:1px solid rgba(245,158,11,0.35); }
@@ -639,7 +661,7 @@
     margin-bottom: 8px;
     border: 1px solid rgba(255,255,255,0.02);
   }
-  .market-card-price-label { font-size: 9px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+  .market-card-price-label { font-size: 11px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
   .market-card-price-value { font-size: 13px; font-weight: 800; color: var(--text); }
   .market-card-price-value.premium { color: #fbbf24; }
   .market-card-price-value.auction { color: #38bdf8; }
