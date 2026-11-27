@@ -164,6 +164,12 @@
     background-color: var(--bg);
     color: var(--text);
     font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    /* APPLE TIPOGRAFIYA — yengilroq, aniqroq, zichroq matn (WebKit/iOS) */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    font-optical-sizing: auto;
+    letter-spacing: -0.01em;
     overflow-x: hidden;
     overflow-y: auto;
     touch-action: pan-y;
@@ -225,6 +231,11 @@
     }
     :root { --muted: #b8c2d4; }
   }
+
+  /* APPLE DISPLAY TIPOGRAFIYA — katta/qalin sarlavhalar zichroq (tight tracking) */
+  .section-title { letter-spacing: -0.02em; }
+  .balance-amount, .balance-card .balance-row { letter-spacing: -0.02em; }
+  h1, h2, h3 { letter-spacing: -0.02em; }
 
   /* Hide floating bottom nav when keyboard is active or input is focused */
   body.keyboard-open nav {
