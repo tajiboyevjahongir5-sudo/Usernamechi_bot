@@ -193,6 +193,17 @@
     100% { transform: translate3d(10px, -10px, 0); }
   }
 
+  /* APPLE MOTION QOIDASI #8 — Harakatni kamaytirish.
+     Foydalanuvchi tizimda "Reduce Motion" yoqsa, barcha animatsiya/o'tishlar o'chadi. */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
   /* Hide floating bottom nav when keyboard is active or input is focused */
   body.keyboard-open nav {
     display: none !important;
@@ -269,10 +280,11 @@
     z-index: 2;
     flex: 1;
   }
-  nav button.active { 
+  nav button.active {
     color: #ffffff;
     font-weight: 700;
   }
+  nav button:active { transform: scale(0.9); transition: transform 0.1s ease-out; }
   nav button svg { width: 20px; height: 20px; transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1); }
   nav button.active svg { transform: scale(1.18) translateY(-1px); filter: drop-shadow(0 4px 10px rgba(192, 132, 252, 0.7)); }
 
@@ -446,7 +458,8 @@
     position: relative;
     overflow: hidden;
   }
-  .btn:active { transform: translateY(1.5px) scale(0.985); }
+  /* APPLE MOTION — tugma bosilishi: darhol scale(0.97), tez ease-out (PDF tayyor qiymati) */
+  .btn:active { transform: scale(0.97); transition: transform 0.1s ease-out; }
   .btn-primary {
     background: var(--accent-gradient);
     color: white; margin-bottom: 12px;
